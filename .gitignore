@@ -2,3 +2,5 @@ CMakeSettings.json
 .vs/
 out/
 -/
+.vscode/
+CMakePresets.json
