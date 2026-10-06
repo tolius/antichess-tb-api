@@ -108,7 +108,7 @@ static int dict_read_header(const char *filename,
 	header->mtime = getc(str) << 0;
 	header->mtime |= getc(str) << 8;
 	header->mtime |= getc(str) << 16;
-	header->mtime |= getc(str) << 24;
+	header->mtime |= (unsigned long)getc(str) << 24;
 	header->extraFlags = getc(str);
 	header->os = getc(str);
 
@@ -210,11 +210,11 @@ static int dict_read_header(const char *filename,
 	header->crc = getc(str) << 0;
 	header->crc |= getc(str) << 8;
 	header->crc |= getc(str) << 16;
-	header->crc |= getc(str) << 24;
+	header->crc |= (unsigned long)getc(str) << 24;
 	header->length = getc(str) << 0;
 	header->length |= getc(str) << 8;
 	header->length |= getc(str) << 16;
-	header->length |= getc(str) << 24;
+	header->length |= (unsigned long)getc(str) << 24;
 	header->compressedLength = ftell(str);
 
 	/* Compute offsets */
